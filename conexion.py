@@ -10,6 +10,6 @@ def conectar_supabase() -> Client:
     else:
         # 2. Respaldo para tu PC local (Docker en puerto 54331)
         url = os.getenv("SUPABASE_URL", "http://127.0.0.1:54331")
-        key = os.getenv("SUPABASE_KEY", "TU_CLAVE_LOCAL_AQUI")
+        key = os.getenv("SUPABASE_KEY", "sb_secret_N7UND0UgjKTVK-Uodkm0Hg_xSvEMPvz")
 
     return create_client(url, key)

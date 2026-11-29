@@ -133,10 +133,14 @@ else:
         "Desinfección (Desinfección)"
     ]
 
+# Filtra automáticamente los valores por defecto para evitar errores si algún nombre difiere
+opciones_disponibles = list(mapa_procesos.keys())
+default_seguro = [p for p in default_tren if p in opciones_disponibles]
+
 seleccion_tren = st.multiselect(
     "Selecciona los procesos en el orden en que fluirá el agua:",
-    options=list(mapa_procesos.keys()),
-    default=default_tren
+    options=opciones_disponibles,
+    default=default_seguro
 )
 
 procesos_seleccionados = []

@@ -115,10 +115,9 @@ m4.metric("Caudal Máx. Horario (QMH)", f"{resultados_q['caudal_max_horario_lps'
 # --- SECCIÓN 3: SELECCIÓN Y ORDEN DEL TREN DE TRATAMIENTO ---
 st.header("3. Configuración y Secuencia del Tren de Tratamiento")
 procesos_data = db.table("catalogo_procesos").select("*").order("id").execute().data
-mapa_procesos = {p["nombre_proceso"]: p for p in procesos_data}
-#procesos_db = db.table("catalogo_procesos").select("*").order("id").execute().data
-#mapa_procesos = {f"{p['nombre_proceso']} ({p['categoria']})": p for p in procesos_db}
+mapa_procesos = {f"{p['nombre_proceso']} ({p['categoria']})": p for p in procesos_data}
 mapa_id_a_etiqueta = {p["id"]: f"{p['nombre_proceso']} ({p['categoria']})" for p in procesos_data}
+
 # Consulta limpia de todo el catálogo de procesos
 
 
